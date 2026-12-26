@@ -1,0 +1,370 @@
+export interface ProjectItem {
+  id: string;
+  title: string;
+  category: 'Software & Architecture' | 'Operations & Automation' | 'Digital Growth & SEO' | 'Civil Engineering' | 'Entrepreneurship';
+  status: 'Completed' | 'Ongoing' | 'Academic';
+  tagline: string;
+  overview: string;
+  problemStatement: string;
+  objectives: string[];
+  constraints: string[];
+  role: string;
+  researchAndAnalysis: string;
+  alternativesConsidered: string[];
+  decisionMakingProcess: string;
+  implementation: string;
+  toolsAndTech: string[];
+  challenges: string[];
+  solutions: string[];
+  results: string[];
+  lessonsLearned: string[];
+  futureImprovements: string[];
+  repoUrl?: string;
+  liveUrl?: string;
+  relatedSkillIds: string[];
+}
+
+export const projectsList: ProjectItem[] = [
+  {
+    id: 'company-os-core',
+    title: 'Company OS — Core Platform (Multi-Tenant Microkernel ERP)',
+    category: 'Software & Architecture',
+    status: 'Ongoing',
+    tagline: 'Multi-tenant SaaS ERP combining NestJS, PostgreSQL RLS, BullMQ, and validated two-way Google Sheets sync.',
+    overview:
+      'A modular microkernel SaaS platform ("Controlled Lego / ISS" architecture) designed so growing organizations can manage employees, departments, roles, products, students, and notices while staying synchronized with familiar Google Sheets workflows.',
+    problemStatement:
+      'Small and mid-sized organizations struggle between fragile standalone spreadsheets and rigid enterprise ERPs that staff resist using.',
+    objectives: [
+      'Support strict multi-tenant data isolation across multiple organizations.',
+      'Enforce a guided 4-step Organization Setup Wizard before unlocking core modules.',
+      'Enable reliable, validated two-way synchronization between PostgreSQL and Google Sheets without silent data corruption.',
+    ],
+    constraints: [
+      'Google Sheets API rate limits (HTTP 429) during burst updates.',
+      'Need to prevent invalid manual spreadsheet edits from corrupting relational database integrity.',
+      'Modular plugin architecture required so future vertical modules plug into one core engine.',
+    ],
+    role: 'Architect & Full-Stack Builder',
+    researchAndAnalysis:
+      'Analyzed real operational friction observed in daily EdTech management—specifically how teams prefer spreadsheet views for quick scanning while leadership needs relational integrity and audit trails.',
+    alternativesConsidered: [
+      'Pure spreadsheet + Apps Script suite (hits concurrency and relational integrity limits across multiple tenants).',
+      'Database-only web ERP (creates adoption friction for teams reliant on Google Drive/Sheets exports).',
+    ],
+    decisionMakingProcess:
+      'Chose a hybrid architecture: PostgreSQL 16 with Prisma + Row-Level Security (RLS) as the authoritative source of truth, paired with an Outbox + BullMQ debounced queue for DB → Sheets mirroring and whitelisted, row-hash-diffed Sheets → DB sync.',
+    implementation:
+      'Built as a TypeScript monorepo (`apps/api` in NestJS, `apps/web` in Next.js 14 + Tailwind CSS, `packages/plugin-sdk`) with Email/Password + Google OAuth 2.0, automatic Google Drive folder provisioning (`Company OS Data – <Org Name>`), exponential backoff on HTTP 429, DB-wins conflict resolution, and automatic reversion + logging to a `Sync Errors` tab.',
+    toolsAndTech: ['TypeScript', 'NestJS', 'Next.js 14', 'PostgreSQL 16', 'Prisma ORM', 'Redis & BullMQ', 'Tailwind CSS', 'Google Drive & Sheets API', 'Docker Compose'],
+    challenges: [
+      'Preventing infinite sync loops and API throttling during batch edits.',
+      'Handling invalid user edits in Google Sheets gracefully without breaking the queue.',
+    ],
+    solutions: [
+      'Implemented row-hash diffing, debounced BullMQ jobs with `batchUpdate`, and exponential backoff.',
+      'Added whitelisted editable columns, active Employee email validation, and automatic cell reversion with explicit `Sync Errors` logging.',
+    ],
+    results: [
+      'Public open-source core repository with live deployment preview on Vercel.',
+      'Working multi-tenant setup gate (`OrgSetupGuard`), automatic Drive folder creation, and core platform engines.',
+    ],
+    lessonsLearned: [
+      'Data sync reliability depends more on clear conflict-resolution rules and error visibility than on raw sync speed.',
+      'Enforcing onboarding gates upfront eliminates downstream configuration bugs.',
+    ],
+    futureImprovements: [
+      'Expand domain plugin modules (attendance, fee ledger, CRM) atop the Plugin SDK.',
+      'Add automated end-to-end integration test coverage for sync edge cases.',
+    ],
+    repoUrl: 'https://github.com/sanketbharti555-dotcom/company-os-core',
+    liveUrl: 'https://company-os-core.vercel.app',
+    relatedSkillIds: ['workflow-automation', 'technical-product-management', 'systems-thinking', 'github-deployment'],
+  },
+  {
+    id: 'slide-maker-backend',
+    title: 'AI Slide & Document Generator Backend API',
+    category: 'Software & Architecture',
+    status: 'Completed',
+    tagline: 'Node.js & Express backend service for automated PowerPoint (.pptx) and Word (.docx) document generation.',
+    overview:
+      'A dedicated REST backend API built to parse uploaded source documents (PDF and DOCX) and programmatically generate structured presentation decks and formatted Word documents.',
+    problemStatement:
+      'Creating repetitive educational slide decks, mock test presentations, and formatted handouts manually consumes hours of staff and faculty time.',
+    objectives: [
+      'Accept source text or uploaded PDF/DOCX files securely.',
+      'Generate downloadable `.pptx` slides and `.docx` documents programmatically.',
+      'Protect API endpoints with standard security headers and rate limiting.',
+    ],
+    constraints: [
+      'Must remain lightweight and deployable on low-cost Node.js hosting such as Render.',
+      'Must handle file uploads safely without memory exhaustion or abuse.',
+    ],
+    role: 'Backend Developer',
+    researchAndAnalysis:
+      'Reviewed document generation libraries in the Node.js ecosystem to balance layout control, server memory footprint, and ease of maintenance.',
+    alternativesConsidered: [
+      'Manual slide creation in PowerPoint / Canva (slow for high-volume academic packs).',
+      'Headless browser screenshot pipelines (heavier server RAM requirements).',
+    ],
+    decisionMakingProcess:
+      'Selected native Node.js libraries (`pptxgenjs`, `docx`, `pdf-parse`, `mammoth`) behind Express with `helmet`, `cors`, `multer`, and `express-rate-limit` for fast, predictable server-side generation.',
+    implementation:
+      'Structured cleanly into `routes`, `controllers`, `services`, `middleware`, and `utils` with environment-based configuration (`.env.example`) and request logging (`morgan`).',
+    toolsAndTech: ['Node.js', 'Express.js', 'JavaScript', 'PptxGenJS', 'docx', 'pdf-parse', 'Mammoth', 'Helmet', 'Multer'],
+    challenges: [
+      'Normalizing inconsistent text extracted from varied PDF and Word source files.',
+      'Securing public generation endpoints against excessive requests.',
+    ],
+    solutions: [
+      'Separated parsing utilities from document builders and enforced rate limiting + Helmet security headers.',
+    ],
+    results: [
+      'Clean, modular open-source Node.js backend repository ready for frontend or AI-workflow integration.',
+    ],
+    lessonsLearned: [
+      'Modular separation between input parsers and output builders makes adding new templates straightforward.',
+    ],
+    futureImprovements: [
+      'Add schema validation (Zod/Joi) and automated unit tests for template rendering.',
+    ],
+    repoUrl: 'https://github.com/sanketbharti555-dotcom/slide-maker-backend',
+    relatedSkillIds: ['ai-llm-integration', 'workflow-automation', 'github-deployment', 'software-testing'],
+  },
+  {
+    id: 'unified-edtech-workflow',
+    title: 'Unified Multi-Department EdTech Operations System',
+    category: 'Operations & Automation',
+    status: 'Ongoing',
+    tagline: 'Connected Sales, Marketing, HR, and Academic workflows using Google Sheets, Apps Script, OpenRouter API & Classplus.',
+    overview:
+      'An end-to-end operational backbone designed at The Prime Classes to unify admission intake, student identity records, academic/homework updates, fee coordination, and teacher/student performance tracking.',
+    problemStatement:
+      'Fragmented manual registers and siloed departmental updates caused duplicated effort, delayed parent communication, and low visibility for leadership.',
+    objectives: [
+      'Establish a single connected data flow from initial inquiry to enrolled student tracking.',
+      'Automate recurring operational summaries and lead capture (including WhatsApp Cloud API bot integration).',
+      'Keep interfaces intuitive for non-technical administrative and academic staff.',
+    ],
+    constraints: [
+      'Zero tolerance for disrupting ongoing daily classes and admissions during rollout.',
+      'Budget-conscious environment requiring maximum value from accessible tools.',
+    ],
+    role: 'Operations & Systems Lead',
+    researchAndAnalysis:
+      'Shadowed daily handoffs between marketing, admissions counselors, faculty, and support staff to map every recurring data entry and friction point.',
+    alternativesConsidered: [
+      'Maintaining disconnected manual registers (unscalable and error-prone).',
+      'Purchasing a high-cost legacy ERP (slow onboarding and low team fit).',
+    ],
+    decisionMakingProcess:
+      'Prioritized practical adoption: combined Google Sheets + Google Apps Script automation with Classplus for course delivery and OpenRouter API for AI-assisted workflows.',
+    implementation:
+      'Built structured multi-tab data workflows, automated reporting scripts, WhatsApp Cloud API lead-logging (`TPC Bot`), and standardized SOPs across departments.',
+    toolsAndTech: ['Google Sheets', 'Google Apps Script', 'OpenRouter API', 'Classplus', 'WhatsApp Cloud API', 'Process Mapping'],
+    challenges: [
+      'Preventing accidental formula overwrites and inconsistent naming across multiple staff editors.',
+      'Aligning academic, marketing, and HR stakeholders around shared definitions.',
+    ],
+    solutions: [
+      'Added structured input templates, validation rules, clear ownership boundaries, and periodic review checkpoints.',
+    ],
+    results: [
+      'Replaced ad-hoc manual tracking with unified cross-department visibility and repeatable daily reporting.',
+      'Provided the real-world requirements that later shaped the Company OS Core software architecture.',
+    ],
+    lessonsLearned: [
+      'Workflow adoption succeeds when tools match how teams actually work, supported by clear training rather than top-down mandates.',
+    ],
+    futureImprovements: [
+      'Gradually transition mature modules into dedicated multi-tenant web interfaces with automated audit logs.',
+    ],
+    relatedSkillIds: ['business-operations', 'edtech-operations', 'workflow-automation', 'google-sheets-apps-script', 'hr-management'],
+  },
+  {
+    id: 'edtech-seo-digital-growth',
+    title: 'WordPress Technical SEO, Structured Data & Studio Content Engine',
+    category: 'Digital Growth & SEO',
+    status: 'Ongoing',
+    tagline: 'Data-backed SEO audits, JSON-LD schema deployment, and OBS studio production workflows for EdTech growth.',
+    overview:
+      'A combined web-visibility and content-production initiative improving search presence on `theprimeclasses.com`, cleaning up URL structures, deploying structured schema, and standardizing YouTube live/recorded studio pipelines.',
+    problemStatement:
+      'Duplicate blog slugs, outdated local business metadata, and inconsistent content production limited organic discoverability and conversion clarity.',
+    objectives: [
+      'Improve organic CTR and search indexing using Google Search Console insights.',
+      'Deploy accurate `EducationalOrganization` and `LocalBusiness` JSON-LD structured data.',
+      'Standardize studio video production and multi-platform social calendars.',
+    ],
+    constraints: [
+      'Live production WordPress site with active Elementor/ElementsKit templates requiring careful non-breaking edits.',
+      'Small production team balancing daily live classes with promotional content.',
+    ],
+    role: 'Digital Marketing, Content & Web Operations Lead',
+    researchAndAnalysis:
+      'Audited Google Search Console queries, WordPress REST API post slugs, schema markup gaps, and YouTube viewer retention patterns.',
+    alternativesConsidered: [
+      'Relying purely on paid ads without fixing underlying organic SEO and landing-page clarity.',
+      'Full theme rebuild (high risk of breaking live Elementor layouts).',
+    ],
+    decisionMakingProcess:
+      'Adopted targeted, low-risk incremental improvements: clean up duplicate posts via REST API, deploy verified JSON-LD schema, integrate Play Store app links, and standardize OBS studio presets.',
+    implementation:
+      'Cleaned duplicate RIMC posts and slugs, deployed structured JSON-LD schema covering 6 core courses, integrated official Play Store app badges, and configured OBS Studio + content calendars for YouTube and social channels.',
+    toolsAndTech: ['WordPress', 'Rank Math SEO', 'Google Search Console', 'JSON-LD Schema', 'OBS Studio', 'Canva', 'YouTube & Meta Ads'],
+    challenges: [
+      'Read-only plugin header/footer templates requiring hybrid REST API + visual editor workflows.',
+      'Balancing factual academic accuracy with engaging digital presentation.',
+    ],
+    solutions: [
+      'Documented safe edit boundaries, verified live cache flushes (WP Super Cache), and instituted periodic video/content accuracy audits.',
+    ],
+    results: [
+      'Cleaner URL hygiene, live rich structured data markup, and consistent multi-channel publishing workflows.',
+    ],
+    lessonsLearned: [
+      'Technical SEO hygiene and authentic educational clarity compound far better than clickbait tactics.',
+    ],
+    futureImprovements: [
+      'Expand dedicated Student Corner resource hubs (PYQs and exam updates) and track cohort-level organic conversion.',
+    ],
+    relatedSkillIds: ['seo', 'digital-marketing', 'wordpress', 'video-production', 'content-strategy'],
+  },
+  {
+    id: 'soil-subgrade-stabilization',
+    title: 'Soil Engineering Analysis & Subgrade Stabilization',
+    category: 'Civil Engineering',
+    status: 'Academic',
+    tagline: 'B.E. Civil Engineering Major Project evaluating soil bearing capacity via CBR, Atterberg limits, and Proctor compaction tests.',
+    overview:
+      'An experimental geotechnical engineering investigation assessing weak subgrade soils and evaluating practical stabilization methods to improve pavement load-bearing reliability.',
+    problemStatement:
+      'Weak, moisture-sensitive subgrade soils lead to premature pavement rutting, cracking, and costly road maintenance.',
+    objectives: [
+      'Characterize soil index properties and compaction behaviour accurately.',
+      'Evaluate subgrade bearing strength using California Bearing Ratio (CBR) testing.',
+      'Compare practical stabilization strategies for rural and highway roadbeds.',
+    ],
+    constraints: [
+      'Laboratory testing schedules and strict adherence to standard geotechnical testing procedures.',
+    ],
+    role: 'B.E. Civil Engineering Project Researcher',
+    researchAndAnalysis:
+      'Conducted laboratory analysis covering Atterberg limits (liquid/plastic limits), Proctor compaction curves (OMC/MDD), and CBR strength evaluation.',
+    alternativesConsidered: [
+      'Full soil replacement (costly for long rural corridors).',
+      'In-situ mechanical or additive subgrade stabilization.',
+    ],
+    decisionMakingProcess:
+      'Evaluated engineering effectiveness alongside material availability and lifecycle durability—an early example of cost-vs-performance trade-off analysis.',
+    implementation:
+      'Executed standardized lab tests, plotted moisture-density and load-penetration curves, and compiled structured engineering findings.',
+    toolsAndTech: ['Soil Mechanics Lab Apparatus', 'CBR Testing', 'Proctor Compaction', 'Atterberg Limits', 'Technical Reporting'],
+    challenges: [
+      'Maintaining consistent sample preparation and moisture control across test trials.',
+    ],
+    solutions: [
+      'Followed disciplined measurement checklists and cross-verified calculations.',
+    ],
+    results: [
+      'Completed B.E. (Hons.) Major Project contributing to 7.77/10 CGPA.',
+    ],
+    lessonsLearned: [
+      'Small foundational defects compound into major structural failures—a principle that applies equally to business systems.',
+    ],
+    futureImprovements: [
+      'Combine laboratory soil datasets with digital GIS/spreadsheet QA dashboards for field engineers.',
+    ],
+    relatedSkillIds: ['structural-civil-engineering', 'analytical-problem-solving', 'market-technical-research'],
+  },
+  {
+    id: 'highway-geometric-design',
+    title: 'Highway Geometric Design & Traffic Flow Study',
+    category: 'Civil Engineering',
+    status: 'Academic',
+    tagline: 'B.E. Civil Engineering Minor Project covering road alignment, sight distance, and IRC pavement thickness estimation.',
+    overview:
+      'A quantitative transportation engineering study designing safe highway geometry and estimating pavement thickness in alignment with Indian Roads Congress (IRC) standards.',
+    problemStatement:
+      'Improper road curvature, inadequate sight distance, or under-designed pavement layers directly compromise road safety and service life.',
+    objectives: [
+      'Compute horizontal/vertical alignment parameters and stopping/overtaking sight distances.',
+      'Estimate pavement thickness using IRC design references.',
+    ],
+    constraints: [
+      'Must satisfy safety tolerances and IRC geometric design standards simultaneously.',
+    ],
+    role: 'B.E. Civil Engineering Student Designer',
+    researchAndAnalysis:
+      'Studied IRC geometric guidelines, traffic volume assumptions, and sight-distance equations.',
+    alternativesConsidered: [
+      'Different design speeds and curve radii balancing safety margins with land/construction constraints.',
+    ],
+    decisionMakingProcess:
+      'Applied rational engineering trade-offs prioritizing safety sight-distance envelopes and IRC compliance.',
+    implementation:
+      'Completed alignment calculations, sight-distance tables, and pavement thickness estimation report.',
+    toolsAndTech: ['IRC Standards', 'Engineering Surveying Concepts', 'Highway Geometry Calculations', 'Technical Documentation'],
+    challenges: [
+      'Ensuring multi-step geometric calculations stayed internally consistent across segments.',
+    ],
+    solutions: [
+      'Structured calculations into clear step-by-step verification tables.',
+    ],
+    results: [
+      'Completed B.E. Minor Project strengthening quantitative design and QA/QC foundation.',
+    ],
+    lessonsLearned: [
+      'Clear standards and mathematical verification remove ambiguity from complex multi-variable designs.',
+    ],
+    futureImprovements: [
+      'Model traffic and geometric parameters dynamically using automated spreadsheet calculators.',
+    ],
+    relatedSkillIds: ['engineering-surveying', 'structural-civil-engineering', 'analytical-problem-solving'],
+  },
+  {
+    id: 'funsics-coaching-venture',
+    title: 'Funsics — Independent Technical Coaching Initiative',
+    category: 'Entrepreneurship',
+    status: 'Completed',
+    tagline: 'Founded and operated a concept-driven technical & physics coaching centre (2018–2021).',
+    overview:
+      'An independent educational venture built and run alongside engineering studies, combining conceptual physics teaching with full operational, financial, and learner-coordination ownership.',
+    problemStatement:
+      'Students often struggled with rote memorization in physics and technical subjects without intuitive conceptual foundations.',
+    objectives: [
+      'Deliver clear, derivation-based physics and technical coaching.',
+      'Manage sustainable operations, scheduling, and learner satisfaction independently.',
+    ],
+    constraints: [
+      'Bootstrapped student-founder budget and time balanced alongside B.E. coursework.',
+    ],
+    role: 'Founder & Operations Manager',
+    researchAndAnalysis:
+      'Identified recurring conceptual bottlenecks among local secondary and technical students through direct diagnostic mentoring.',
+    alternativesConsidered: [
+      'Passive textbook lecturing vs. interactive first-principles derivation sessions.',
+    ],
+    decisionMakingProcess:
+      'Prioritized clarity, approachable communication, and lean fixed overhead.',
+    implementation:
+      'Ran regular coaching batches, handled budgeting, study materials, and parent/student coordination from 2018 to 2021.',
+    toolsAndTech: ['Curriculum Design', 'Operational Budgeting', 'Teaching & Mentoring', 'Learner Coordination'],
+    challenges: [
+      'Wearing every operational hat simultaneously—teaching, administration, and outreach.',
+    ],
+    solutions: [
+      'Created repeatable lesson structures and simple operational routines.',
+    ],
+    results: [
+      'Operated consistently for three years, building practical leadership and empathy skills.',
+    ],
+    lessonsLearned: [
+      'Strong delivery creates organic trust, while clear operational routines keep quality sustainable.',
+    ],
+    futureImprovements: [
+      'Digital hybrid delivery and automated parent progress reporting—lessons later applied in EdTech leadership.',
+    ],
+    relatedSkillIds: ['teaching-mentoring', 'business-operations', 'interpersonal-psychology', 'physics-analytical'],
+  },
+];

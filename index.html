@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sanket Bharti — Digital Operations, AI Workflow Automation &amp; Systems Strategy</title>
+    <meta
+      name="description"
+      content="Portfolio of Sanket Bharti — Civil Engineer turned Digital Operations &amp; Technical Product Lead specializing in structured systems, AI workflow automation, EdTech growth, and human-centred execution."
+    />
+    <meta name="author" content="Sanket Bharti" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://sanketbharti555-dotcom.github.io/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#0B1120" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://sanketbharti555-dotcom.github.io/" />
+    <meta property="og:title" content="Sanket Bharti — Digital Operations, AI Workflow Automation &amp; Systems Strategy" />
+    <meta
+      property="og:description"
+      content="Civil Engineering foundation meets EdTech operations, workflow automation, digital marketing, and first-principles problem solving."
+    />
+    <meta property="og:image" content="https://sanketbharti555-dotcom.github.io/images/og-preview.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_IN" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Sanket Bharti — Digital Operations &amp; Systems Strategy" />
+    <meta
+      name="twitter:description"
+      content="Structured systems, AI workflow automation, digital product operations, and first-principles problem solving."
+    />
+    <meta name="twitter:image" content="https://sanketbharti555-dotcom.github.io/images/og-preview.jpg" />
+
+    <!-- Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Structured Data: Person + Featured Software Projects -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "https://sanketbharti555-dotcom.github.io/#person",
+            "name": "Sanket Bharti",
+            "url": "https://sanketbharti555-dotcom.github.io/",
+            "image": "https://sanketbharti555-dotcom.github.io/images/sanket-portrait-800.jpg",
+            "jobTitle": "Digital Operations, Technical Product & AI Workflow Automation Lead",
+            "description": "Multidisciplinary professional combining a B.E. in Civil Engineering with hands-on leadership in EdTech operations, digital product strategy, workflow automation, SEO, and team management.",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Gwalior",
+              "addressRegion": "Madhya Pradesh",
+              "addressCountry": "IN"
+            },
+            "email": "mailto:sanketbharti108@gmail.com",
+            "alumniOf": {
+              "@type": "CollegeOrUniversity",
+              "name": "Rajiv Gandhi Proudyogiki Vishwavidyalaya (RGPV), Bhopal"
+            },
+            "knowsLanguage": ["English", "Hindi"],
+            "sameAs": [
+              "https://www.linkedin.com/in/sanket-bharti-599937225/",
+              "https://github.com/sanketbharti555-dotcom"
+            ]
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "Company OS — Core Platform",
+            "codeRepository": "https://github.com/sanketbharti555-dotcom/company-os-core",
+            "url": "https://company-os-core.vercel.app",
+            "programmingLanguage": "TypeScript",
+            "author": { "@id": "https://sanketbharti555-dotcom.github.io/#person" },
+            "description": "Multi-tenant SaaS microkernel ERP built with NestJS, PostgreSQL 16 (Prisma + RLS), Redis (BullMQ), and Next.js 14 with automatic Google Drive provisioning and two-way Google Sheets sync."
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "AI Slide & Document Generator Backend",
+            "codeRepository": "https://github.com/sanketbharti555-dotcom/slide-maker-backend",
+            "programmingLanguage": "JavaScript",
+            "author": { "@id": "https://sanketbharti555-dotcom.github.io/#person" },
+            "description": "Express and Node.js backend API for automated presentation (.pptx) and document (.docx) generation with document parsing and rate-limited endpoints."
+          }
+        ]
+      }
+    </script>
+
+    <!-- Prevent dark-mode flash -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('sb-theme');
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (saved === 'dark' || (!saved && prefersDark)) {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-warm-50 text-slate-900 dark:bg-navy-950 dark:text-slate-100 antialiased selection:bg-gold-400/30">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
