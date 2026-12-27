@@ -19,12 +19,92 @@ export interface ProjectItem {
   results: string[];
   lessonsLearned: string[];
   futureImprovements: string[];
+  featured?: boolean;
   repoUrl?: string;
   liveUrl?: string;
+  caseStudyUrl?: string;
   relatedSkillIds: string[];
 }
 
 export const projectsList: ProjectItem[] = [
+  {
+    id: 'adarsh-saraswati-school-website',
+    title: '100% Free Dynamic School Website & Custom CMS',
+    category: 'Software & Architecture',
+    status: 'Completed',
+    featured: true,
+    tagline:
+      'Bilingual (Hindi & English) dynamic school website and 21-section custom CMS built for Adarsh Saraswati Shiksha Mandir Junior High School on zero-additional-cost cloud infrastructure.',
+    overview:
+      'Designed and developed a production bilingual school website (17 public pages) paired with a 21-section custom content management system for Adarsh Saraswati Shiksha Mandir Junior High School (Kalpi, Jalaun, Uttar Pradesh). Built on a zero-additional-cost cloud stack combining Cloudflare Workers, Firebase Authentication, Google Apps Script, Google Sheets (28-tab structured database), Google Drive, and GitHub Actions.',
+    problemStatement:
+      'Local schools often face a difficult trade-off between expensive annual hosting/CMS subscriptions and static brochures that staff cannot update independently for admissions, notices, gallery photos, or career applications.',
+    objectives: [
+      'Deliver a fast, responsive, mobile-first bilingual (Hindi & English) school website with 17 public pages.',
+      'Provide a 21-section custom CMS and drag-and-drop page builder so school staff can manage content without recurring hosting fees.',
+      'Digitize online admission registration, enquiries, and career applications with photo/resume uploads, automated PDF acknowledgements, and email automation.',
+    ],
+    constraints: [
+      'Zero additional recurring cloud or server hosting budget — must operate strictly on reliable free-tier cloud infrastructure.',
+      'Strict privacy boundaries: private school repository, student records, admin credentials, and internal documents must never be exposed publicly.',
+      'Must remain intuitive for school staff while supporting both Hindi and English audiences on mobile networks.',
+    ],
+    role: 'Full Stack Developer',
+    researchAndAnalysis:
+      'Mapped the complete public and administrative lifecycle of a Junior High School—from bilingual parent discovery and notice updates to admission registration, enquiry tracking, gallery curation, blog/SEO metadata, and teacher career applications.',
+    alternativesConsidered: [
+      'Paid WordPress or SaaS school ERP hosting (introduces recurring annual server, plugin, and maintenance costs).',
+      'Purely static HTML site without a CMS (requires a developer for every notice, photo, or content update).',
+    ],
+    decisionMakingProcess:
+      'Architected a decoupled zero-cost serverless stack: static frontend assets deployed via GitHub Actions to Cloudflare Workers, Firebase Authentication for admin access control, Google Apps Script as the serverless API/automation layer, a 28-tab Google Sheets workbook as the structured database, and Google Drive for organized media, photo, and resume storage.',
+    implementation:
+      'Implemented 17 public bilingual pages (Homepage, About, Academics, Online Registration, Enquiry, Photo Gallery, Notices, Careers, FAQ, Blog, Contact, and supporting pages), a 21-section custom CMS with drag-and-drop page builder, Firebase Authentication, Google Apps Script backend connected to a 28-tab Google Sheets database and Google Drive folders, automated PDF acknowledgement generation, email automation, SEO/blog management, and automated GitHub Actions deployment to Cloudflare Workers.',
+    toolsAndTech: [
+      'HTML5',
+      'CSS3',
+      'JavaScript',
+      'Cloudflare Workers',
+      'Firebase Authentication',
+      'Google Apps Script',
+      'Google Sheets API',
+      'Google Drive API',
+      'GitHub Actions',
+      'Google Antigravity',
+    ],
+    challenges: [
+      'Coordinating dynamic CMS updates, file uploads (photos and resumes), PDF acknowledgements, and email automation entirely within free-tier serverless limits.',
+      'Maintaining clean bilingual (Hindi & English) UX consistency across 17 public pages and responsive mobile viewports.',
+      'Ensuring strict separation between public-facing approved school assets and private administrative/applicant records.',
+    ],
+    solutions: [
+      'Structured a normalized 28-tab Google Sheets schema paired with Google Drive folder routing and Apps Script automation for admissions, enquiries, and careers.',
+      'Implemented a bilingual toggle and mobile-first UI with sticky mobile actions (Call, WhatsApp, Register) and Cloudflare Workers edge delivery.',
+      'Secured administrative workflows behind Firebase Authentication while serving only approved public content on the live site.',
+    ],
+    results: [
+      'Verified in production: Live bilingual public website deployed on Cloudflare Workers with accessible Homepage, Photo Gallery, Online Registration, Careers, Enquiry, Notices, and responsive mobile views.',
+      'Implemented across the full stack: 17 public pages, 21-section custom CMS with drag-and-drop page builder, Firebase Authentication, 28-tab Google Sheets database, Google Drive upload routing, automated PDF acknowledgements, email automation, and GitHub Actions CI/CD (end-to-end production traffic metrics are intentionally not fabricated).',
+    ],
+    lessonsLearned: [
+      'Thoughtful free-tier cloud composition (Cloudflare Workers + Firebase Auth + Google Workspace APIs + GitHub Actions) can replace costly traditional hosting for small institutions when data boundaries are designed cleanly.',
+      'Separating implemented architecture from production-verified surface checks keeps engineering documentation honest and auditable.',
+    ],
+    futureImprovements: [
+      'Add automated end-to-end regression tests for bilingual forms, file uploads, and PDF acknowledgement flows.',
+      'Connect a custom school domain on Cloudflare once procured by the institution and expand structured SEO schema.',
+    ],
+    liveUrl: 'https://website-schoolbysanket.a-s-s-s-samiti.workers.dev/',
+    caseStudyUrl: '/projects/adarsh-saraswati/',
+    relatedSkillIds: [
+      'github-deployment',
+      'workflow-automation',
+      'google-sheets-apps-script',
+      'technical-product-management',
+      'seo',
+      'software-testing',
+    ],
+  },
   {
     id: 'company-os-core',
     title: 'Company OS — Core Platform (Multi-Tenant Microkernel ERP)',
@@ -228,6 +308,7 @@ export const projectsList: ProjectItem[] = [
     futureImprovements: [
       'Expand dedicated Student Corner resource hubs (PYQs and exam updates) and track cohort-level organic conversion.',
     ],
+    liveUrl: 'https://theprimeclasses.com/',
     relatedSkillIds: ['seo', 'digital-marketing', 'wordpress', 'video-production', 'content-strategy'],
   },
   {

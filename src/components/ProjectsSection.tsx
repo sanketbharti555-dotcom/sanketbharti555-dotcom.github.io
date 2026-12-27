@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { ArrowUpRight, ExternalLink, Github, Search, X } from 'lucide-react';
+import { ArrowUpRight, ExternalLink, FileText, Github, Search, Sparkles, X } from 'lucide-react';
 import { projectsList, ProjectItem } from '../data/projects';
 import { skillsInventory } from '../data/skills';
 
@@ -104,13 +104,25 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
           {filtered.map((project) => (
             <article
               key={project.id}
-              className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 transition hover:-translate-y-0.5 hover:border-gold-500/60 hover:shadow-md dark:border-slate-800 dark:bg-navy-900"
+              className={`flex flex-col justify-between rounded-2xl border bg-white p-6 transition hover:-translate-y-0.5 hover:border-gold-500/60 hover:shadow-md dark:bg-navy-900 ${
+                project.featured
+                  ? 'border-gold-500/50 ring-1 ring-gold-500/20 md:col-span-2 dark:border-gold-400/40'
+                  : 'border-slate-200 dark:border-slate-800'
+              }`}
             >
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                    {project.category}
-                  </span>
+                  <div className="flex flex-wrap items-center gap-2">
+                    {project.featured && (
+                      <span className="inline-flex items-center gap-1 rounded-full border border-gold-500/40 bg-gold-500/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-gold-600 dark:border-gold-400/40 dark:text-gold-300">
+                        <Sparkles className="h-3 w-3" aria-hidden="true" />
+                        <span>Featured</span>
+                      </span>
+                    )}
+                    <span className="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                      {project.category}
+                    </span>
+                  </div>
                   <span
                     className={`rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${statusStyles[project.status]}`}
                   >
@@ -118,7 +130,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                   </span>
                 </div>
 
-                <h3 className="mt-3 font-display text-xl font-semibold text-navy-900 dark:text-warm-50">
+                <h3 className="mt-3 font-display text-xl font-semibold text-navy-900 dark:text-warm-50 sm:text-2xl">
                   {project.title}
                 </h3>
 
@@ -127,7 +139,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                 </p>
 
                 <div className="mt-4 flex flex-wrap gap-1.5">
-                  {project.toolsAndTech.slice(0, 5).map((tool) => (
+                  {project.toolsAndTech.slice(0, project.featured ? 8 : 5).map((tool) => (
                     <span
                       key={tool}
                       className="rounded bg-warm-100 px-2 py-0.5 font-mono text-[11px] text-slate-700 dark:bg-navy-800 dark:text-slate-300"
@@ -139,16 +151,28 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
               </div>
 
               <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200/80 pt-4 dark:border-slate-800/80">
-                <button
-                  type="button"
-                  onClick={() => onSelectProject(project.id)}
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-gold-600 transition hover:text-gold-500 dark:text-gold-400"
-                >
-                  <span>Read Full Case Study</span>
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                </button>
+                <div className="flex flex-wrap items-center gap-4">
+                  <button
+                    type="button"
+                    onClick={() => onSelectProject(project.id)}
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-gold-600 transition hover:text-gold-500 dark:text-gold-400"
+                  >
+                    <span>Read Full Case Study</span>
+                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  </button>
 
-                <div className="flex items-center gap-3 text-xs">
+                  {project.caseStudyUrl && (
+                    <a
+                      href={project.caseStudyUrl}
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-navy-900 transition hover:text-gold-600 dark:text-warm-100 dark:hover:text-gold-400"
+                    >
+                      <FileText className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>Dedicated Page</span>
+                    </a>
+                  )}
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2.5 text-xs">
                   {project.repoUrl && (
                     <a
                       href={project.repoUrl}
@@ -165,10 +189,14 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                       href={project.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 font-medium text-slate-600 hover:text-navy-900 dark:text-slate-400 dark:hover:text-warm-50"
+                      className={
+                        project.featured
+                          ? 'inline-flex items-center gap-1.5 rounded-lg bg-navy-900 px-3.5 py-2 text-xs font-semibold text-warm-50 transition hover:bg-navy-800 dark:bg-gold-400 dark:text-navy-950 dark:hover:bg-gold-300'
+                          : 'inline-flex items-center gap-1 rounded-lg border border-slate-300 px-2.5 py-1.5 font-semibold text-slate-700 transition hover:border-gold-500 hover:text-navy-900 dark:border-slate-700 dark:text-slate-200 dark:hover:border-gold-400 dark:hover:text-warm-50'
+                      }
                     >
-                      <ExternalLink className="h-3.5 w-3.5" />
-                      <span>Live</span>
+                      <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>Visit Live Website</span>
                     </a>
                   )}
                 </div>
@@ -194,6 +222,11 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
             <div className="flex items-start justify-between gap-4 border-b border-slate-200 pb-4 dark:border-slate-800">
               <div>
                 <div className="flex flex-wrap items-center gap-2">
+                  {activeProject.featured && (
+                    <span className="inline-flex items-center gap-1 rounded-full border border-gold-500/40 bg-gold-500/10 px-2.5 py-0.5 font-mono text-xs font-semibold uppercase tracking-wider text-gold-600 dark:text-gold-300">
+                      Featured
+                    </span>
+                  )}
                   <span className="font-mono text-xs uppercase tracking-wider text-gold-600 dark:text-gold-400">
                     {activeProject.category}
                   </span>
@@ -357,13 +390,22 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                   })}
                 </div>
 
-                <div className="flex items-center gap-3">
+                <div className="flex flex-wrap items-center gap-3">
+                  {activeProject.caseStudyUrl && (
+                    <a
+                      href={activeProject.caseStudyUrl}
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-gold-500/50 bg-gold-500/10 px-3.5 py-2 text-xs font-semibold text-navy-900 transition hover:bg-gold-500/20 dark:text-gold-300"
+                    >
+                      <FileText className="h-3.5 w-3.5" />
+                      <span>Open Dedicated Case Study</span>
+                    </a>
+                  )}
                   {activeProject.repoUrl && (
                     <a
                       href={activeProject.repoUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-navy-900 px-3.5 py-2 text-xs font-semibold text-warm-50 dark:bg-gold-400 dark:text-navy-950"
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 px-3.5 py-2 text-xs font-semibold text-slate-800 dark:border-slate-700 dark:text-slate-100"
                     >
                       <Github className="h-3.5 w-3.5" />
                       <span>View Repository</span>
@@ -374,10 +416,10 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                       href={activeProject.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 px-3.5 py-2 text-xs font-semibold text-slate-800 dark:border-slate-700 dark:text-slate-100"
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-navy-900 px-3.5 py-2 text-xs font-semibold text-warm-50 transition hover:bg-navy-800 dark:bg-gold-400 dark:text-navy-950 dark:hover:bg-gold-300"
                     >
                       <ExternalLink className="h-3.5 w-3.5" />
-                      <span>Live Deployment</span>
+                      <span>Visit Live Website</span>
                     </a>
                   )}
                 </div>

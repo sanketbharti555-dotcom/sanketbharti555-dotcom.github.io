@@ -135,7 +135,7 @@ export const skillsInventory: SkillItem[] = [
     supportingEvidence: 'Company OS Core (`company-os-core`) & Unified EdTech Operations System.',
     valueCreated: 'Saves recurring staff hours every week while improving record accuracy.',
     learningDirection: 'Official-API multi-channel engagement workflows and resilient event-driven queues.',
-    relatedProjectIds: ['company-os-core', 'unified-edtech-workflow'],
+    relatedProjectIds: ['adarsh-saraswati-school-website', 'company-os-core', 'unified-edtech-workflow'],
     relatedExperienceIds: ['prime-classes-lead'],
   },
   {
@@ -173,7 +173,7 @@ export const skillsInventory: SkillItem[] = [
     supportingEvidence: 'Unified Multi-Department EdTech Operations System.',
     valueCreated: 'Zero-license-cost operational clarity adopted quickly by non-technical teams.',
     learningDirection: 'Bridging spreadsheet UX with relational PostgreSQL backends via two-way API sync.',
-    relatedProjectIds: ['unified-edtech-workflow', 'company-os-core'],
+    relatedProjectIds: ['adarsh-saraswati-school-website', 'unified-edtech-workflow', 'company-os-core'],
     relatedExperienceIds: ['prime-classes-lead', 'prime-classes-ops'],
   },
   {
@@ -192,7 +192,7 @@ export const skillsInventory: SkillItem[] = [
     supportingEvidence: 'Company OS Core (`company-os-core`) & Unified EdTech Operations System.',
     valueCreated: 'Focused execution that solves actual user problems within real resource limits.',
     learningDirection: 'Deepening product analytics, user telemetry, and agile release metrics.',
-    relatedProjectIds: ['company-os-core', 'unified-edtech-workflow'],
+    relatedProjectIds: ['adarsh-saraswati-school-website', 'company-os-core', 'unified-edtech-workflow'],
     relatedExperienceIds: ['prime-classes-lead'],
   },
   {
@@ -211,7 +211,7 @@ export const skillsInventory: SkillItem[] = [
     supportingEvidence: 'Public GitHub repositories: `company-os-core` and `slide-maker-backend`.',
     valueCreated: 'Rapid prototyping and maintainable internal tooling owned directly by the organization.',
     learningDirection: 'Expanding automated test suites, CI/CD pipelines, and PostgreSQL performance tuning.',
-    relatedProjectIds: ['company-os-core', 'slide-maker-backend'],
+    relatedProjectIds: ['adarsh-saraswati-school-website', 'company-os-core', 'slide-maker-backend'],
     relatedExperienceIds: ['prime-classes-lead'],
   },
   {
@@ -230,7 +230,7 @@ export const skillsInventory: SkillItem[] = [
     supportingEvidence: 'Company OS Core `Sync Errors` validation architecture & WordPress live audits.',
     valueCreated: 'Higher reliability and faster root-cause resolution when live issues occur.',
     learningDirection: 'Automated end-to-end testing with Playwright and unit test coverage.',
-    relatedProjectIds: ['company-os-core', 'slide-maker-backend', 'edtech-seo-digital-growth'],
+    relatedProjectIds: ['adarsh-saraswati-school-website', 'company-os-core', 'slide-maker-backend', 'edtech-seo-digital-growth'],
     relatedExperienceIds: ['prime-classes-lead'],
   },
   {
@@ -249,7 +249,7 @@ export const skillsInventory: SkillItem[] = [
     supportingEvidence: 'WordPress Technical SEO & Structured Data rollout (`theprimeclasses.com`).',
     valueCreated: 'Compounding organic discoverability and higher-intent traffic without recurring ad spend.',
     learningDirection: 'Core Web Vitals optimization and programmatic internal linking.',
-    relatedProjectIds: ['edtech-seo-digital-growth'],
+    relatedProjectIds: ['adarsh-saraswati-school-website', 'edtech-seo-digital-growth'],
     relatedExperienceIds: ['prime-classes-lead'],
   },
   {

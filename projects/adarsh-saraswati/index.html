@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>100% Free Dynamic School Website &amp; Custom CMS — Sanket Bharti</title>
+    <meta
+      name="description"
+      content="Case study by Sanket Bharti: Bilingual dynamic school website (17 public pages) and 21-section custom CMS built for Adarsh Saraswati Shiksha Mandir Junior High School on zero-additional-cost cloud infrastructure."
+    />
+    <meta name="author" content="Sanket Bharti" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://sanketbharti555-dotcom.github.io/projects/adarsh-saraswati/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#0B1120" />
+
+    <!-- Open Graph / LinkedIn -->
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Sanket Bharti Portfolio" />
+    <meta property="og:url" content="https://sanketbharti555-dotcom.github.io/projects/adarsh-saraswati/" />
+    <meta property="og:title" content="100% Free Dynamic School Website &amp; Custom CMS — Sanket Bharti" />
+    <meta
+      property="og:description"
+      content="Full-Stack Development | Custom CMS | Cloud Automation — Bilingual 17-page school website and 21-section custom CMS built for Adarsh Saraswati Shiksha Mandir Junior High School on zero-cost cloud infrastructure."
+    />
+    <meta
+      property="og:image"
+      content="https://sanketbharti555-dotcom.github.io/images/projects/adarsh-saraswati/og-preview.jpg"
+    />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="100% Free Dynamic School Website desktop and mobile preview by Sanket Bharti"
+    />
+    <meta property="og:locale" content="en_IN" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="100% Free Dynamic School Website &amp; Custom CMS — Sanket Bharti" />
+    <meta
+      name="twitter:description"
+      content="Full-Stack Development | Custom CMS | Cloud Automation — Bilingual school website and 21-section CMS running on zero-additional-cost cloud infrastructure."
+    />
+    <meta
+      name="twitter:image"
+      content="https://sanketbharti555-dotcom.github.io/images/projects/adarsh-saraswati/og-preview.jpg"
+    />
+
+    <!-- Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Shared Portfolio Tailwind Stylesheet -->
+    <link rel="stylesheet" href="/src/index.css" />
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "CreativeWork",
+        "name": "100% Free Dynamic School Website & Custom CMS",
+        "url": "https://sanketbharti555-dotcom.github.io/projects/adarsh-saraswati/",
+        "image": "https://sanketbharti555-dotcom.github.io/images/projects/adarsh-saraswati/og-preview.jpg",
+        "description": "Bilingual dynamic school website and 21-section custom CMS built for Adarsh Saraswati Shiksha Mandir Junior High School, Kalpi, Jalaun, Uttar Pradesh on zero-additional-cost cloud infrastructure.",
+        "author": {
+          "@type": "Person",
+          "name": "Sanket Bharti",
+          "url": "https://sanketbharti555-dotcom.github.io/"
+        }
+      }
+    </script>
+
+    <!-- Prevent dark-mode flash -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('sb-theme');
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (saved === 'dark' || (!saved && prefersDark)) {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="min-h-screen bg-warm-50 text-slate-900 antialiased transition-colors selection:bg-gold-400/30 dark:bg-navy-950 dark:text-slate-100">
+    <!-- Top Navigation -->
+    <header class="sticky top-0 z-40 border-b border-slate-200/80 bg-warm-50/90 backdrop-blur-md dark:border-slate-800/80 dark:bg-navy-950/90">
+      <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
+        <a
+          href="/"
+          class="inline-flex items-center gap-2.5 text-sm font-semibold text-navy-900 transition hover:text-gold-600 dark:text-warm-50 dark:hover:text-gold-400"
+        >
+          <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-navy-900 font-display text-sm font-bold text-gold-400 dark:bg-gold-400 dark:text-navy-950">
+            SB
+          </span>
+          <span>&larr; Back to Portfolio</span>
+        </a>
+
+        <div class="flex items-center gap-2.5">
+          <button
+            id="theme-toggle"
+            type="button"
+            aria-label="Toggle dark mode"
+            class="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 transition hover:border-gold-500 dark:border-slate-800 dark:bg-navy-900 dark:text-slate-200"
+          >
+            Theme
+          </button>
+          <a
+            href="https://website-schoolbysanket.a-s-s-s-samiti.workers.dev/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 rounded-lg bg-navy-900 px-3.5 py-2 text-xs font-semibold text-warm-50 transition hover:bg-navy-800 dark:bg-gold-400 dark:text-navy-950 dark:hover:bg-gold-300"
+          >
+            <span>Visit Live Website</span>
+            <span aria-hidden="true">&#8599;</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero Banner -->
+      <section class="bg-arch-grid relative overflow-hidden border-b border-slate-200/80 py-14 dark:border-slate-800/80 sm:py-20">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="rounded-full border border-gold-500/40 bg-gold-500/10 px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-gold-600 dark:text-gold-300">
+              Featured Case Study
+            </span>
+            <span class="rounded-full border border-slate-300 bg-white px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-slate-600 dark:border-slate-700 dark:bg-navy-900 dark:text-slate-300">
+              Software &amp; Architecture
+            </span>
+            <span class="rounded-full border border-emerald-600/30 bg-emerald-50 px-3 py-1 text-[11px] font-semibold text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
+              Completed · Live
+            </span>
+          </div>
+
+          <h1 class="mt-5 max-w-4xl font-display text-3xl font-semibold tracking-tight text-navy-900 dark:text-warm-50 sm:text-5xl">
+            100% Free Dynamic School Website &amp; Custom CMS
+          </h1>
+
+          <p class="mt-4 max-w-3xl text-base leading-relaxed text-slate-600 dark:text-slate-300 sm:text-lg">
+            Designed and developed a bilingual (Hindi &amp; English) dynamic school website and 21-section
+            custom content management system for <strong class="text-navy-900 dark:text-warm-50">Adarsh Saraswati Shiksha Mandir Junior High School</strong>
+            using a zero-additional-cost cloud infrastructure.
+          </p>
+
+          <!-- Metadata Strip -->
+          <div class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <div class="rounded-xl border border-slate-200 bg-white/90 p-4 dark:border-slate-800 dark:bg-navy-900/90">
+              <p class="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">Client</p>
+              <p class="mt-1 text-sm font-semibold text-navy-900 dark:text-warm-50">Adarsh Saraswati Shiksha Mandir Junior High School</p>
+            </div>
+            <div class="rounded-xl border border-slate-200 bg-white/90 p-4 dark:border-slate-800 dark:bg-navy-900/90">
+              <p class="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">Location</p>
+              <p class="mt-1 text-sm font-semibold text-navy-900 dark:text-warm-50">Kalpi, Jalaun, Uttar Pradesh, India</p>
+            </div>
+            <div class="rounded-xl border border-slate-200 bg-white/90 p-4 dark:border-slate-800 dark:bg-navy-900/90">
+              <p class="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">Developer &amp; Role</p>
+              <p class="mt-1 text-sm font-semibold text-navy-900 dark:text-warm-50">Sanket Bharti · Full Stack Developer</p>
+            </div>
+            <div class="rounded-xl border border-slate-200 bg-white/90 p-4 dark:border-slate-800 dark:bg-navy-900/90">
+              <p class="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">Hosting &amp; Infra Cost</p>
+              <p class="mt-1 text-sm font-semibold text-emerald-700 dark:text-emerald-300">Zero Additional Recurring Cost</p>
+            </div>
+          </div>
+
+          <div class="mt-8 flex flex-wrap items-center gap-3">
+            <a
+              href="https://website-schoolbysanket.a-s-s-s-samiti.workers.dev/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 rounded-xl bg-navy-900 px-5 py-3 text-sm font-semibold text-warm-50 shadow-sm transition hover:bg-navy-800 dark:bg-gold-400 dark:text-navy-950 dark:hover:bg-gold-300"
+            >
+              <span>Visit Live Website</span>
+              <span aria-hidden="true">&#8599;</span>
+            </a>
+            <a
+              href="/#projects"
+              class="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-navy-900 transition hover:border-gold-500 dark:border-slate-700 dark:bg-navy-900 dark:text-warm-50"
+            >
+              <span>&larr; Back to Portfolio</span>
+            </a>
+          </div>
+
+          <!-- Hero Visual Showcase -->
+          <div class="mt-10 overflow-hidden rounded-2xl border border-slate-200 bg-navy-950 shadow-xl dark:border-slate-800">
+            <img
+              src="/images/projects/adarsh-saraswati/og-preview.jpg"
+              alt="100% Free Dynamic School Website desktop and mobile showcase by Sanket Bharti"
+              width="1200"
+              height="630"
+              class="h-auto w-full object-cover"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- Overview, Client Requirements & Problem Statement -->
+      <section class="border-b border-slate-200/80 py-14 dark:border-slate-800/80 sm:py-20">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div class="grid gap-8 lg:grid-cols-3">
+            <div class="lg:col-span-2">
+              <p class="font-mono text-xs font-medium uppercase tracking-[0.18em] text-gold-600 dark:text-gold-400">
+                01 · Project Overview
+              </p>
+              <h2 class="mt-2 font-display text-2xl font-semibold text-navy-900 dark:text-warm-50 sm:text-3xl">
+                Modern school web presence + self-service CMS without recurring server bills.
+              </h2>
+              <p class="mt-4 text-sm leading-relaxed text-slate-600 dark:text-slate-300 sm:text-base">
+                The project integrates modern frontend development, serverless backend architecture,
+                authentication, database automation, and cloud deployment for Adarsh Saraswati Shiksha
+                Mandir Junior High School in Kalpi, Jalaun, Uttar Pradesh. Parents and prospective
+                applicants get a fast bilingual website in Hindi and English, while school staff get a
+                structured 21-section CMS to publish notices, manage gallery updates, handle admission
+                registrations, track enquiries, and collect career applications.
+              </p>
+
+              <div class="mt-6 rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-navy-900">
+                <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-gold-600 dark:text-gold-400">
+                  Problem Statement
+                </h3>
+                <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                  Regional schools typically have to choose between paying recurring annual fees for
+                  managed hosting, CMS licenses, and databases—or settling for a static brochure website
+                  that goes stale whenever notices, photos, admission forms, or faculty openings change.
+                  Handling admission forms, photo/resume uploads, PDF acknowledgements, and email follow-ups
+                  manually also creates avoidable administrative overhead.
+                </p>
+              </div>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-navy-900">
+              <p class="font-mono text-xs font-semibold uppercase tracking-wider text-gold-600 dark:text-gold-400">
+                Client Requirements
+              </p>
+              <ul class="mt-4 space-y-2.5 text-sm text-slate-700 dark:text-slate-300">
+                <li class="flex gap-2.5"><span class="text-gold-500">&#9670;</span><span>Bilingual Hindi and English access across public pages.</span></li>
+                <li class="flex gap-2.5"><span class="text-gold-500">&#9670;</span><span>Online admission registration, enquiry intake, and career applications.</span></li>
+                <li class="flex gap-2.5"><span class="text-gold-500">&#9670;</span><span>Easy non-technical content updates via a custom CMS and drag-and-drop builder.</span></li>
+                <li class="flex gap-2.5"><span class="text-gold-500">&#9670;</span><span>Secure handling of uploaded photos, resumes, and private administrative records.</span></li>
+                <li class="flex gap-2.5"><span class="text-gold-500">&#9670;</span><span>Mobile-first usability for parents browsing on smartphones.</span></li>
+                <li class="flex gap-2.5"><span class="text-gold-500">&#9670;</span><span>Zero additional recurring hosting or database subscription fees.</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Responsibilities & Technical Architecture -->
+      <section class="border-b border-slate-200/80 py-14 dark:border-slate-800/80 sm:py-20">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <p class="font-mono text-xs font-medium uppercase tracking-[0.18em] text-gold-600 dark:text-gold-400">
+            02 · Responsibilities &amp; Technical Architecture
+          </p>
+          <h2 class="mt-2 font-display text-2xl font-semibold text-navy-900 dark:text-warm-50 sm:text-3xl">
+            End-to-end full-stack ownership across frontend, CMS, serverless APIs &amp; edge delivery.
+          </h2>
+
+          <div class="mt-8 grid gap-5 md:grid-cols-2">
+            <div class="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-navy-900">
+              <h3 class="font-display text-xl font-semibold text-navy-900 dark:text-warm-50">
+                My Responsibilities
+              </h3>
+              <ul class="mt-4 list-disc space-y-2 pl-5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                <li>Designed the information architecture across 17 public pages and responsive mobile-first layouts with Hindi/English language switching.</li>
+                <li>Architected and built the 21-section custom CMS including a drag-and-drop page builder and blog/SEO management controls.</li>
+                <li>Integrated Firebase Authentication to separate administrative CMS actions from public website traffic.</li>
+                <li>Engineered the serverless backend in Google Apps Script connecting a 28-tab Google Sheets database and Google Drive file storage.</li>
+                <li>Built automated PDF acknowledgement generation and email automation workflows for form submissions.</li>
+                <li>Configured automated CI/CD deployment via GitHub Actions to Cloudflare Workers without exposing private school repositories or credentials.</li>
+              </ul>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-navy-900">
+              <h3 class="font-display text-xl font-semibold text-navy-900 dark:text-warm-50">
+                Architecture Flow
+              </h3>
+              <div class="mt-4 space-y-3 text-sm">
+                <div class="rounded-xl border border-slate-200 bg-warm-50 p-3.5 dark:border-slate-800 dark:bg-navy-950">
+                  <p class="font-mono text-xs font-semibold uppercase text-gold-600 dark:text-gold-400">1. Edge Frontend Layer</p>
+                  <p class="mt-1 text-slate-700 dark:text-slate-300">HTML5, CSS3 &amp; JavaScript served via Cloudflare Workers with bilingual UI and responsive mobile navigation.</p>
+                </div>
+                <div class="rounded-xl border border-slate-200 bg-warm-50 p-3.5 dark:border-slate-800 dark:bg-navy-950">
+                  <p class="font-mono text-xs font-semibold uppercase text-gold-600 dark:text-gold-400">2. Auth &amp; CMS Control Layer</p>
+                  <p class="mt-1 text-slate-700 dark:text-slate-300">Firebase Authentication gates access to the 21-section custom CMS, drag-and-drop builder, and SEO settings.</p>
+                </div>
+                <div class="rounded-xl border border-slate-200 bg-warm-50 p-3.5 dark:border-slate-800 dark:bg-navy-950">
+                  <p class="font-mono text-xs font-semibold uppercase text-gold-600 dark:text-gold-400">3. Serverless Backend &amp; Data Layer</p>
+                  <p class="mt-1 text-slate-700 dark:text-slate-300">Google Apps Script processes registrations, enquiries, and career uploads into a 28-tab Google Sheets database + Google Drive folders, triggering automated PDF acknowledgements and emails.</p>
+                </div>
+                <div class="rounded-xl border border-slate-200 bg-warm-50 p-3.5 dark:border-slate-800 dark:bg-navy-950">
+                  <p class="font-mono text-xs font-semibold uppercase text-gold-600 dark:text-gold-400">4. Automated Delivery</p>
+                  <p class="mt-1 text-slate-700 dark:text-slate-300">GitHub + GitHub Actions handle automated deployment to Cloudflare Workers while keeping the school repository private.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Technology Stack -->
+          <div class="mt-8 rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-navy-900">
+            <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-gold-600 dark:text-gold-400">
+              Technology Stack
+            </h3>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="rounded-lg border border-slate-200 bg-warm-100 px-3 py-1.5 font-mono text-xs font-medium text-navy-900 dark:border-slate-700 dark:bg-navy-800 dark:text-warm-50">HTML5</span>
+              <span class="rounded-lg border border-slate-200 bg-warm-100 px-3 py-1.5 font-mono text-xs font-medium text-navy-900 dark:border-slate-700 dark:bg-navy-800 dark:text-warm-50">CSS3</span>
+              <span class="rounded-lg border border-slate-200 bg-warm-100 px-3 py-1.5 font-mono text-xs font-medium text-navy-900 dark:border-slate-700 dark:bg-navy-800 dark:text-warm-50">JavaScript</span>
+              <span class="rounded-lg border border-slate-200 bg-warm-100 px-3 py-1.5 font-mono text-xs font-medium text-navy-900 dark:border-slate-700 dark:bg-navy-800 dark:text-warm-50">Firebase Authentication</span>
+              <span class="rounded-lg border border-slate-200 bg-warm-100 px-3 py-1.5 font-mono text-xs font-medium text-navy-900 dark:border-slate-700 dark:bg-navy-800 dark:text-warm-50">Google Apps Script</span>
+              <span class="rounded-lg border border-slate-200 bg-warm-100 px-3 py-1.5 font-mono text-xs font-medium text-navy-900 dark:border-slate-700 dark:bg-navy-800 dark:text-warm-50">Google Sheets API</span>
+              <span class="rounded-lg border border-slate-200 bg-warm-100 px-3 py-1.5 font-mono text-xs font-medium text-navy-900 dark:border-slate-700 dark:bg-navy-800 dark:text-warm-50">Google Drive API</span>
+              <span class="rounded-lg border border-slate-200 bg-warm-100 px-3 py-1.5 font-mono text-xs font-medium text-navy-900 dark:border-slate-700 dark:bg-navy-800 dark:text-warm-50">Cloudflare Workers</span>
+              <span class="rounded-lg border border-slate-200 bg-warm-100 px-3 py-1.5 font-mono text-xs font-medium text-navy-900 dark:border-slate-700 dark:bg-navy-800 dark:text-warm-50">GitHub</span>
+              <span class="rounded-lg border border-slate-200 bg-warm-100 px-3 py-1.5 font-mono text-xs font-medium text-navy-900 dark:border-slate-700 dark:bg-navy-800 dark:text-warm-50">GitHub Actions</span>
+              <span class="rounded-lg border border-slate-200 bg-warm-100 px-3 py-1.5 font-mono text-xs font-medium text-navy-900 dark:border-slate-700 dark:bg-navy-800 dark:text-warm-50">Google Antigravity</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Key Features (Verified in Production vs Implemented Architecture) -->
+      <section class="border-b border-slate-200/80 py-14 dark:border-slate-800/80 sm:py-20">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <p class="font-mono text-xs font-medium uppercase tracking-[0.18em] text-gold-600 dark:text-gold-400">
+            03 · Key Features &amp; Verification Scope
+          </p>
+          <h2 class="mt-2 font-display text-2xl font-semibold text-navy-900 dark:text-warm-50 sm:text-3xl">
+            Clear distinction between live public verification and implemented full-stack capabilities.
+          </h2>
+          <p class="mt-3 max-w-3xl text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+            To keep engineering documentation transparent and auditable, features verified directly on the
+            live public Cloudflare Workers deployment are listed separately from backend/admin workflows
+            implemented inside the private CMS and automation layer. No synthetic performance numbers or
+            traffic claims are invented.
+          </p>
+
+          <div class="mt-8 grid gap-6 md:grid-cols-2">
+            <div class="rounded-2xl border border-emerald-600/30 bg-white p-6 dark:border-emerald-800/60 dark:bg-navy-900">
+              <span class="inline-block rounded-full border border-emerald-600/30 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
+                Verified Live in Production
+              </span>
+              <ul class="mt-4 space-y-2.5 text-sm text-slate-700 dark:text-slate-300">
+                <li>&#10003; Live Cloudflare Workers hosting at the production URL</li>
+                <li>&#10003; Bilingual Hindi &amp; English language toggle across public pages</li>
+                <li>&#10003; Responsive mobile-first design with quick-action mobile bar (Call, WhatsApp, Register)</li>
+                <li>&#10003; Public Homepage, Photo Gallery with category filters, Online Registration multi-step form, Careers application page, Enquiry, and Notices</li>
+                <li>&#10003; Public-only asset separation with zero exposed admin credentials or student records</li>
+              </ul>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-navy-900">
+              <span class="inline-block rounded-full border border-sky-600/30 bg-sky-50 px-3 py-1 text-xs font-semibold text-sky-800 dark:bg-sky-950/60 dark:text-sky-300">
+                Implemented Full-Stack &amp; Private CMS Scope
+              </span>
+              <ul class="mt-4 space-y-2.5 text-sm text-slate-700 dark:text-slate-300">
+                <li>&#9670; 17 public website pages &amp; Blog / SEO management controls</li>
+                <li>&#9670; 21-section custom CMS with drag-and-drop page builder</li>
+                <li>&#9670; Firebase Authentication protecting admin CMS operations</li>
+                <li>&#9670; 28-tab Google Sheets structured database via Google Sheets API &amp; Apps Script</li>
+                <li>&#9670; Google Drive integration for photo and resume uploads</li>
+                <li>&#9670; Automated PDF acknowledgement generation &amp; email automation system</li>
+                <li>&#9670; GitHub &amp; GitHub Actions automated deployment pipeline</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Screenshots Showcase -->
+      <section class="border-b border-slate-200/80 py-14 dark:border-slate-800/80 sm:py-20">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <p class="font-mono text-xs font-medium uppercase tracking-[0.18em] text-gold-600 dark:text-gold-400">
+            04 · Live Website Screenshots
+          </p>
+          <h2 class="mt-2 font-display text-2xl font-semibold text-navy-900 dark:text-warm-50 sm:text-3xl">
+            Desktop and mobile views captured directly from the live public site.
+          </h2>
+          <p class="mt-3 max-w-3xl text-sm text-slate-600 dark:text-slate-300">
+            All screenshots show approved public pages only—no administrative dashboards, credentials, or
+            private student records are included.
+          </p>
+
+          <div class="mt-8 grid gap-6 md:grid-cols-2">
+            <figure class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-navy-900">
+              <img
+                src="/images/projects/adarsh-saraswati/homepage.webp"
+                alt="Adarsh Saraswati Shiksha Mandir Homepage desktop screenshot"
+                loading="lazy"
+                class="h-auto w-full border-b border-slate-200 dark:border-slate-800"
+              />
+              <figcaption class="p-4">
+                <p class="text-sm font-semibold text-navy-900 dark:text-warm-50">Homepage (Desktop)</p>
+                <p class="mt-1 text-xs text-slate-600 dark:text-slate-400">Bilingual toggle, hero call-to-actions (Online Registration, Quick Enquiry, WhatsApp), and notice banner.</p>
+              </figcaption>
+            </figure>
+
+            <figure class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-navy-900">
+              <img
+                src="/images/projects/adarsh-saraswati/gallery.webp"
+                alt="Adarsh Saraswati Shiksha Mandir Photo Gallery desktop screenshot"
+                loading="lazy"
+                class="h-auto w-full border-b border-slate-200 dark:border-slate-800"
+              />
+              <figcaption class="p-4">
+                <p class="text-sm font-semibold text-navy-900 dark:text-warm-50">Photo Gallery (Desktop)</p>
+                <p class="mt-1 text-xs text-slate-600 dark:text-slate-400">Category-filtered public campus gallery showcasing approved events, leadership, and student activities.</p>
+              </figcaption>
+            </figure>
+
+            <figure class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-navy-900">
+              <img
+                src="/images/projects/adarsh-saraswati/admission.webp"
+                alt="Online Admission Registration form desktop screenshot"
+                loading="lazy"
+                class="h-auto w-full border-b border-slate-200 dark:border-slate-800"
+              />
+              <figcaption class="p-4">
+                <p class="text-sm font-semibold text-navy-900 dark:text-warm-50">Online Admission Form (Desktop)</p>
+                <p class="mt-1 text-xs text-slate-600 dark:text-slate-400">Structured 3-step registration flow (Student Info, Parent/Guardian, Review &amp; Submit) with photo upload support.</p>
+              </figcaption>
+            </figure>
+
+            <figure class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-navy-900">
+              <img
+                src="/images/projects/adarsh-saraswati/careers.webp"
+                alt="School Careers application portal desktop screenshot"
+                loading="lazy"
+                class="h-auto w-full border-b border-slate-200 dark:border-slate-800"
+              />
+              <figcaption class="p-4">
+                <p class="text-sm font-semibold text-navy-900 dark:text-warm-50">Career Application Portal (Desktop)</p>
+                <p class="mt-1 text-xs text-slate-600 dark:text-slate-400">Bilingual recruitment portal with general application intake and private Google Drive resume routing.</p>
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Mobile View Feature Card -->
+          <div class="mt-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-navy-900">
+            <div class="grid items-center gap-8 md:grid-cols-5">
+              <div class="md:col-span-2 flex justify-center">
+                <div class="w-60 overflow-hidden rounded-[2rem] border-4 border-navy-900 bg-navy-950 shadow-lg dark:border-gold-400/50">
+                  <img
+                    src="/images/projects/adarsh-saraswati/mobile.webp"
+                    alt="Mobile responsive view of Adarsh Saraswati Shiksha Mandir website"
+                    loading="lazy"
+                    class="h-auto w-full"
+                  />
+                </div>
+              </div>
+              <div class="md:col-span-3">
+                <p class="font-mono text-xs font-semibold uppercase tracking-wider text-gold-600 dark:text-gold-400">
+                  Mobile-First Experience
+                </p>
+                <h3 class="mt-2 font-display text-2xl font-semibold text-navy-900 dark:text-warm-50">
+                  Designed for smartphone-first parents &amp; guardians.
+                </h3>
+                <p class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                  Most local school inquiries happen on mobile devices. The responsive layout preserves
+                  instant access to the Hindi/English toggle, readable typography, touch-friendly buttons,
+                  and a sticky bottom action bar (Call, WhatsApp, Register) without horizontal overflow.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Zero-Cost Infrastructure, Challenges, Solutions & Future Improvements -->
+      <section class="border-b border-slate-200/80 py-14 dark:border-slate-800/80 sm:py-20">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <p class="font-mono text-xs font-medium uppercase tracking-[0.18em] text-gold-600 dark:text-gold-400">
+            05 · Zero-Cost Infrastructure, Challenges &amp; Roadmap
+          </p>
+          <h2 class="mt-2 font-display text-2xl font-semibold text-navy-900 dark:text-warm-50 sm:text-3xl">
+            How the zero-additional-cost cloud architecture works.
+          </h2>
+
+          <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            <div class="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-navy-900">
+              <p class="font-mono text-xs font-semibold text-gold-600 dark:text-gold-400">Cloudflare Workers</p>
+              <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">Serves the public bilingual site globally on Cloudflare's free tier without paid VPS or shared hosting renewals.</p>
+            </div>
+            <div class="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-navy-900">
+              <p class="font-mono text-xs font-semibold text-gold-600 dark:text-gold-400">Firebase Authentication</p>
+              <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">Handles secure admin sign-in for CMS access on the free Spark tier with zero custom auth server overhead.</p>
+            </div>
+            <div class="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-navy-900">
+              <p class="font-mono text-xs font-semibold text-gold-600 dark:text-gold-400">Apps Script + Sheets + Drive</p>
+              <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">Provides the 28-tab structured database, Drive media/resume storage, PDF acknowledgements, and email automation inside Google's free ecosystem.</p>
+            </div>
+            <div class="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-navy-900">
+              <p class="font-mono text-xs font-semibold text-gold-600 dark:text-gold-400">GitHub Actions CI/CD</p>
+              <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">Automates builds and Cloudflare deployments directly from the private repository without paid CI runners.</p>
+            </div>
+          </div>
+
+          <div class="mt-8 grid gap-6 md:grid-cols-3">
+            <div class="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-navy-900">
+              <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-gold-600 dark:text-gold-400">
+                Development Challenges
+              </h3>
+              <ul class="mt-3 list-disc space-y-2 pl-4 text-sm text-slate-600 dark:text-slate-300">
+                <li>Orchestrating dynamic CMS edits, file uploads, PDF generation, and email notifications entirely within free-tier quotas.</li>
+                <li>Maintaining clean Hindi and English copy alignment across 17 public pages and responsive mobile viewports.</li>
+                <li>Enforcing strict isolation between public assets and private applicant/student submissions.</li>
+              </ul>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-navy-900">
+              <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-gold-600 dark:text-gold-400">
+                Solutions Implemented
+              </h3>
+              <ul class="mt-3 list-disc space-y-2 pl-4 text-sm text-slate-600 dark:text-slate-300">
+                <li>Designed a normalized 28-tab Google Sheets schema with dedicated Apps Script handlers and Google Drive folder routing.</li>
+                <li>Built modular bilingual templates and a 21-section CMS + drag-and-drop builder so staff can update sections cleanly.</li>
+                <li>Restricted CMS actions behind Firebase Authentication while keeping public delivery fast and static-first on Cloudflare Workers.</li>
+              </ul>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-navy-900">
+              <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-gold-600 dark:text-gold-400">
+                Future Improvements
+              </h3>
+              <ul class="mt-3 list-disc space-y-2 pl-4 text-sm text-slate-600 dark:text-slate-300">
+                <li>Attach a dedicated custom school domain on Cloudflare when procured by the institution.</li>
+                <li>Add automated end-to-end tests covering bilingual forms, uploads, and PDF acknowledgement generation.</li>
+                <li>Expand structured JSON-LD school metadata and automated periodic backup snapshots of the 28-tab workbook.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Closing CTA -->
+      <section class="py-14 sm:py-20">
+        <div class="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
+          <p class="font-mono text-xs uppercase tracking-[0.18em] text-gold-600 dark:text-gold-400">
+            Explore the Live Deployment
+          </p>
+          <h2 class="mt-2 font-display text-2xl font-semibold text-navy-900 dark:text-warm-50 sm:text-3xl">
+            See the bilingual school website live in production.
+          </h2>
+          <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+            <a
+              href="https://website-schoolbysanket.a-s-s-s-samiti.workers.dev/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 rounded-xl bg-navy-900 px-6 py-3 text-sm font-semibold text-warm-50 transition hover:bg-navy-800 dark:bg-gold-400 dark:text-navy-950 dark:hover:bg-gold-300"
+            >
+              <span>Visit Live Website</span>
+              <span aria-hidden="true">&#8599;</span>
+            </a>
+            <a
+              href="/"
+              class="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-6 py-3 text-sm font-semibold text-navy-900 transition hover:border-gold-500 dark:border-slate-700 dark:bg-navy-900 dark:text-warm-50"
+            >
+              <span>&larr; Back to Portfolio</span>
+            </a>
+          </div>
+          <p class="mt-8 text-xs text-slate-500 dark:text-slate-400">
+            Developed by Sanket Bharti · Full Stack Developer
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      (function () {
+        var btn = document.getElementById('theme-toggle');
+        if (!btn) return;
+        function syncLabel() {
+          var isDark = document.documentElement.classList.contains('dark');
+          btn.textContent = isDark ? 'Light Mode' : 'Dark Mode';
+        }
+        syncLabel();
+        btn.addEventListener('click', function () {
+          var next = !document.documentElement.classList.contains('dark');
+          document.documentElement.classList.toggle('dark', next);
+          try {
+            localStorage.setItem('sb-theme', next ? 'dark' : 'light');
+          } catch (e) {}
+          syncLabel();
+        });
+      })();
+    </script>
+  </body>
+</html>
