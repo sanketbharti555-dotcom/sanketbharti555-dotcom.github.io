@@ -162,6 +162,81 @@ export const projectsList: ProjectItem[] = [
     relatedSkillIds: ['workflow-automation', 'technical-product-management', 'systems-thinking', 'github-deployment'],
   },
   {
+    id: 'hikvision-cloud-attendance-bridge',
+    title: 'Zero-Cost Hikvision Cloud Attendance Bridge (IoT → Cloud → Sheets)',
+    category: 'Operations & Automation',
+    status: 'Completed',
+    featured: true,
+    tagline:
+      'Push-based Node.js cloud middleware connecting on-premise Hikvision biometric devices to Google Sheets at $0/month—without a local PC, static IP, or router port forwarding.',
+    overview:
+      'Designed and deployed an automated IoT-to-cloud attendance pipeline that captures real-time biometric punch events from a LAN-connected Hikvision access control machine and logs them directly into Google Sheets. Engineered to run 24x7 within free cloud tiers while preparing structured logs for downstream PostgreSQL web-app synchronization.',
+    problemStatement:
+      'Traditional biometric attendance workflows require manual USB/CSV exports or keeping a dedicated office PC powered on 24x7 on the local LAN—while inbound polling from the cloud requires risky router port forwarding and paid static IPs.',
+    objectives: [
+      'Eliminate manual CSV/Excel attendance downloads and remove any dependency on a local office laptop.',
+      'Ingest live biometric events over HTTPS without static IPs, port forwarding, or recurring server charges ($0/month).',
+      'Prevent Hikvision offline-buffer retransmission queues from flooding live attendance sheets with historical backlog records.',
+    ],
+    constraints: [
+      'Strict $0/month operating budget (Render 750 free instance hours/month + Google Apps Script free tier).',
+      'Must handle varying Hikvision payload formats (JSON, Multipart Form-Data event_log, and XML) reliably.',
+      'Private workplace credentials, device IPs, and production endpoints must remain isolated from public repositories.',
+    ],
+    role: 'IoT Integration & Cloud Automation Engineer',
+    researchAndAnalysis:
+      'Evaluated Hikvision outbound HTTP Listening (HTTPS:443 Push) vs. inbound ISAPI polling and ISUP TCP protocols, mapped hardware subEventType codes (Face 75, Fingerprint 38, Door Unlock 104, Card 1, Failed Auth 76/39), and analyzed Render free-tier spin-down and build-minute limits.',
+    alternativesConsidered: [
+      'Inbound ISAPI polling with router port forwarding and a paid static IP (higher cost and network exposure).',
+      '24x7 local PC bridge script running on office LAN (single point of failure whenever the laptop sleeps or disconnects).',
+    ],
+    decisionMakingProcess:
+      'Selected a push-based middleware architecture: Hikvision HTTP Listening (HTTPS:443) → Node.js/Express/Multer cloud bridge on Render Free Tier → Google Apps Script Web App → Google Sheets, paired with a 10-minute Apps Script time-driven keep-alive trigger to avoid 15-minute free-tier spin-downs.',
+    implementation:
+      'Built a format-agnostic Express + Multer + Axios webhook server (`server.js`) with strict ISO timestamp cutoff filtering (`MIN_PUNCH_DATE`, zero fallback to server clock), optional Door Unlock (`subEventType: 104`) deduplication, guaranteed HTTP `200 OK` responses to prevent hardware retry loops, dynamic Google Sheets header creation in Apps Script, and remote `curl` + dummy-punch verification.',
+    toolsAndTech: [
+      'Node.js',
+      'Express',
+      'Multer',
+      'Axios',
+      'Hikvision HTTP Listening (HTTPS)',
+      'Render Free Tier',
+      'Google Apps Script',
+      'Google Sheets',
+      'PostgreSQL (Sync Architecture)',
+    ],
+    challenges: [
+      'Hikvision offline event retransmission flushed months of historical backlog records when HTTP Listening was first enabled.',
+      'Falling back to current server time on malformed packets initially allowed old buffered records to bypass date filters.',
+      'Render free web services spin down after 15 minutes of inactivity, risking dropped or delayed punches.',
+    ],
+    solutions: [
+      'Implemented strict server-side timestamp gating (`!punchTime || punchTime < MIN_PUNCH_DATE`) without server-clock fallback.',
+      'Added a 10-minute Google Apps Script `keepRenderAwake()` time-driven trigger to maintain 24x7 availability within the 750 free monthly hours.',
+      'Published a sanitized, environment-driven open-source template repository keeping all workplace endpoints and credentials private.',
+    ],
+    results: [
+      'Verified live end-to-end attendance logging from physical Hikvision hardware through Render to Google Sheets at $0/month recurring cost.',
+      'Eliminated manual attendance exports and local PC dependency with remote `curl` and dummy-punch testability.',
+    ],
+    lessonsLearned: [
+      'Always returning HTTP 200 OK from IoT webhook receivers prevents embedded hardware from entering infinite retry loops.',
+      'Strict timestamp validation without silent defaults is essential when dealing with hardware offline-buffer queues.',
+    ],
+    futureImprovements: [
+      'Enable automated midnight First-IN / Last-OUT consolidation and scheduled sync into PostgreSQL for web-app dashboards.',
+      'Add optional Door Unlock (`104`) filtering and split IST Date/Time columns directly in the Apps Script transformer.',
+    ],
+    repoUrl: 'https://github.com/sanketbharti555-dotcom/hikvision-cloud-attendance-bridge',
+    relatedSkillIds: [
+      'workflow-automation',
+      'google-sheets-apps-script',
+      'github-deployment',
+      'software-testing',
+      'business-operations',
+    ],
+  },
+  {
     id: 'slide-maker-backend',
     title: 'AI Slide & Document Generator Backend API',
     category: 'Software & Architecture',
