@@ -240,6 +240,88 @@ export const projectsList: ProjectItem[] = [
     ],
   },
   {
+    id: 'desktop-hands-antigravity',
+    title: 'Desktop Hands for Antigravity (0-Pixel Windows MCP Server & Offline Voice Pill)',
+    category: 'Operations & Automation',
+    status: 'Completed',
+    featured: true,
+    tagline:
+      'Open-source Windows MCP server (26 tools) and floating offline Telegram TinyASR voice pill (Alt+S) that turns Google Antigravity into a zero-extra-API-key desktop automation agent.',
+    overview:
+      'Built a lightweight local Model Context Protocol (MCP) server and PySide6 floating voice pill enabling Google Antigravity to operate Windows apps and browsers with zero separate API keys. Introduces a Fastest-First 3-tier automation ladder (OS/API → Windows UI Automation text/delta/click-verify → compact 1024px JPEG fallback) plus local recipe memory (learned_tasks.json) to cut token consumption and preserve user focus.',
+    problemStatement:
+      'Vision-based desktop agents typically require separate paid LLM API keys, steal mouse focus while the user is working, and send full-resolution PNG screenshots on every step—driving up latency, RAM footprint, and token usage on modest 8 GB Windows laptops.',
+    objectives: [
+      'Connect Windows desktop automation directly to Google Antigravity via MCP with ₹0 in extra API keys.',
+      'Eliminate unnecessary screenshots by reading, waiting, clicking, and verifying through Windows UI Automation text and delta snapshots first.',
+      'Provide a dual-mode (Silent Background vs. Live Cursor) floating voice pill with 100% offline Hindi/English/Hinglish speech recognition via Telegram TinyASR.',
+      'Package a safe one-click Windows installer (setup-antigravity.cmd) that backs up mcp_config.json and keeps personal data strictly gitignored.',
+    ],
+    constraints: [
+      'Target hardware: 8 GB RAM Windows 11 laptop (Intel i3-1115G4) with ₹0 extra API budget.',
+      'Must never store API keys, personal URLs, screenshots, or learned task recipes inside Git history.',
+      'Must preserve OS/app permissions and require human confirmation before irreversible external actions.',
+    ],
+    role: 'Creator & Automation Architect',
+    researchAndAnalysis:
+      'Analyzed token drivers across multi-step browser automation tasks (social DM triage, WhatsApp Web self-chat, LinkedIn navigation, and daily website checks). Found that full PNG captures, repetitive UI chrome text, and trial-and-error navigation across React apps were the dominant token and latency bottlenecks.',
+    alternativesConsidered: [
+      'Standalone vision-only GUI agents (require extra paid API keys and burn vision tokens on every click).',
+      'Always-foreground mouse automation (disrupts active work and fails when tabs shift).',
+      'Cloud-synced runtime caches (adds background RAM and sync latency compared to sub-millisecond local JSON files).',
+    ],
+    decisionMakingProcess:
+      'Adopted a local-first, Fastest-First escalation ladder: route simple commands locally in 0 LLM credits (<0.3 s), perform compound web/app verification through UIA text/delta/right-pane scans, save reusable step recipes in private local memory (task_memory.py), and fall back to compact 1024px JPEGs only when structured verification cannot confirm state.',
+    implementation:
+      'Developed mcp_server.py (26 FastMCP tools including uia_read_delta, uia_wait_for with split-pane left_min_pct scanning, uia_click_and_verify, remember_task/recall_task, and compact JPEG PrintWindow capture), voice_pill.py (PySide6 + Alt+S global hotkey + Bg/Live toggle + local router + turn counter), smart_compactor.py, task_memory.py (with secret scrubbing), zero_cost_checks.py, and setup-antigravity.cmd / install_mcp.py.',
+    toolsAndTech: [
+      'Python 3.12',
+      'Model Context Protocol (MCP)',
+      'Windows UI Automation',
+      'Win32 SendInput',
+      'PySide6',
+      'Telegram TinyASR (Offline CPU)',
+      'comtypes',
+      'pywin32',
+      'Pillow',
+      'Git',
+    ],
+    challenges: [
+      'React web apps (WhatsApp Web, Instagram) sometimes ignore background UIA Invoke clicks or share generic labels like "New chat" across browser tabs.',
+      'Full-window UIA text dumps capped at 8,000 characters could truncate right-pane sent messages on long chat lists.',
+      'Preparing a public GitHub release without leaking personal paths, learned recipes, screenshots, or compiled binaries.',
+    ],
+    solutions: [
+      'Added explicit window-title guards, SW_MAXIMIZE (3) bounded pointer fallback inside uia_click_and_verify(), and split-pane left_min_pct scanning in uia_wait_for().',
+      'Built smart_compactor.py to strip repetitive UI noise and return only changed delta lines since the previous snapshot.',
+      'Added strict .gitignore rules, secret-regex scrubbing in task_memory.py, MIT licensing, and NOTICE.md attributions for upstream TinyASR and Freefall projects.',
+    ],
+    results: [
+      'Measured lightweight idle RAM footprint: 56.2 MB for voice_pill.py and 36.0 MB for mcp_server.py on an 8 GB RAM Windows 11 laptop.',
+      'Reduced background capture payload by 76% (221,373 B PNG → 52,484 B compact 1024px JPEG) when visual fallback is required.',
+      'Verified 0-screenshot end-to-end tasks (LinkedIn profile open & verification in 1 step; Notepad 413-char application letter typing & UIA check).',
+      'Published cleanly as a public MIT-licensed repository with 26 MCP tools, 1-click installer, and 15 discoverability topics.',
+    ],
+    lessonsLearned: [
+      'Text-first UIA verification and split-pane scoping deliver massive token savings and faster execution than screenshot loops.',
+      'Visual fallback remains valuable strictly as the final safety check when UIA cannot confirm a live state change.',
+      'Local disk JSON caches (2.5 KB) outperform cloud-synced storage for runtime memory on low-RAM machines.',
+    ],
+    futureImprovements: [
+      'Bundle minimal standalone Win32 helpers to remove the external freefall_src dependency.',
+      'Add an optional Android ADB companion MCP server (mobile-hands) for 0-pixel mobile XML UI automation.',
+      'Support user-configurable voice command aliases inside config.json.',
+    ],
+    repoUrl: 'https://github.com/sanketbharti555-dotcom/desktop-hands-antigravity',
+    relatedSkillIds: [
+      'ai-llm-integration',
+      'workflow-automation',
+      'technical-product-management',
+      'software-testing',
+      'github-deployment',
+    ],
+  },
+  {
     id: 'freefall-tinyasr-windows',
     title: 'Freefall + Telegram TinyASR for Windows (Offline CPU Speech Integration)',
     category: 'Software & Architecture',
