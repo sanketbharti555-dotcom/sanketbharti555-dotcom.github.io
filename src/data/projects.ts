@@ -240,6 +240,79 @@ export const projectsList: ProjectItem[] = [
     ],
   },
   {
+    id: 'freefall-tinyasr-windows',
+    title: 'Freefall + Telegram TinyASR for Windows (Offline CPU Speech Integration)',
+    category: 'Software & Architecture',
+    status: 'Completed',
+    featured: true,
+    tagline:
+      'Experimental open-source Windows modification adding 100% offline, CPU-only Telegram TinyASR (Hindi, English & Auto-Detect) speech recognition to Freefall—with zero CUDA, PyTorch, or ONNX Runtime.',
+    overview:
+      'Built an independent community modification on top of upstream Freefall (MIT) and Freefall for Windows (MIT) that integrates official Telegram TinyASR (Apache-2.0) via a native Rust cdylib (tinyasr.dll, C API ABI v10) and Python ctypes. Enables completely local Hindi and English speech recognition on standard Windows x64 CPUs while preserving all upstream copyrights, licenses, and user API credentials.',
+    problemStatement:
+      'Running accurate Hindi and English local speech-to-text inside Windows desktop voice assistants typically requires heavy GPU/CUDA stacks, PyTorch, ONNX Runtime, or cloud STT calls that increase latency, download size, and privacy exposure.',
+    objectives: [
+      'Integrate official Telegram TinyASR INT4 Zipformer models (hi-mr-ur, en-ru-uk), Silero VAD, and TinyLID directly into Freefall for Windows with zero GPU or heavy ML framework dependencies.',
+      'Expose tinyasr:hi, tinyasr:en, and tinyasr:auto seamlessly inside Freefall CLI, onboarding, and Windows desktop settings.',
+      'Provide safe Windows EXE packaging, credential-preserving install/rollback scripts, and strict MIT + Apache-2.0 redistribution compliance.',
+    ],
+    constraints: [
+      'Must run 100% offline on CPU (zero network sockets during audio transcription) and match native C API ABI v10.',
+      'Must strictly preserve all upstream Freefall (MIT) and Telegram TinyASR (Apache-2.0) licenses, copyright notices, and Section 4(b)/(d) attribution rules.',
+      'Must never bundle model weights, API keys, local settings, caches, or virtual environments in Git.',
+    ],
+    role: 'Open-Source Integrator & Windows Systems Engineer',
+    researchAndAnalysis:
+      'Evaluated Telegram TinyASR C API headers (tinyasr.h, tinylid.h), Rust cdylib compilation on Windows x64, Hugging Face model pack structures (hi-mr-ur.tzf.gz, en-ru-uk.tzf.gz, silero_vad.onnx.gz, tinylid.bin.gz), and Freefall Windows PyInstaller packaging.',
+    alternativesConsidered: [
+      'Cloud speech-to-text APIs (adds ongoing API cost, network latency, and sends raw microphone audio off-device).',
+      'Heavy local Whisper/PyTorch/ONNX Runtime builds (significantly larger binaries and higher RAM/GPU requirements on standard Windows laptops).',
+    ],
+    decisionMakingProcess:
+      'Compiled upstream Telegram TinyASR as a native Windows DLL (crate-type cdylib) and bound it directly via Python standard-library ctypes (tinyasr_backend.py), keeping audio strictly local while linking users to official Hugging Face model downloads.',
+    implementation:
+      'Implemented src/freefall/audio/tinyasr_backend.py and unit tests (tests/test_tinyasr.py), registered tinyasr:hi / tinyasr:en / tinyasr:auto across local_speech.py, stt.py, cli.py, and the Windows desktop app UI (onboarding, settings, config_store), updated Freefall-Windows-x64.spec and build-exe.ps1 for standalone packaging, and authored BUILD_TINYASR.md, MODIFICATIONS.md, NOTICE, and safe PowerShell/CMD install, status-check, and rollback scripts.',
+    toolsAndTech: [
+      'Python 3.12 (ctypes)',
+      'Rust (cdylib / C API)',
+      'Telegram TinyASR',
+      'Silero VAD & TinyLID',
+      'PyInstaller (Windows x64)',
+      'PowerShell',
+      'MIT & Apache-2.0 Licensing',
+    ],
+    challenges: [
+      'Bridging Rust C API (ABI v10) into a frozen Windows PyInstaller executable without breaking existing Freefall audio pipelines.',
+      'Ensuring safe in-place upgrades on Windows without overwriting user settings.json or Windows Credential Manager API keys.',
+      'Maintaining clean open-source attribution and secret hygiene across upstream MIT and Apache-2.0 codebases.',
+    ],
+    solutions: [
+      'Built a self-contained ctypes loader with environment overrides (FREEFALL_TINYASR_DIR, FREEFALL_TINYASR_DLL, FREEFALL_TINYASR_THREADS) and user-writable %LOCALAPPDATA% model staging.',
+      'Created automated install-tinyasr.ps1, rollback-freefall.ps1, and check-freefall-status.cmd utilities with SHA-256 verification and automatic original-EXE backup.',
+      'Added full NOTICE, MODIFICATIONS.md, verbatim TINYASR-LICENSE.txt, and strict .gitignore excluding keys, settings, .venv, and model weights.',
+    ],
+    results: [
+      'Published clean, secret-scanned experimental open-source repository (freefall-tinyasr-windows) with full upstream MIT + Apache-2.0 attribution and Windows UI screenshots.',
+      'Enabled 100% offline CPU Hindi, English, and Auto-Detect transcription specs inside Freefall for Windows without GPU or PyTorch dependencies.',
+    ],
+    lessonsLearned: [
+      'Binding compact Rust C-API libraries via Python ctypes keeps Windows desktop AI tooling fast, lightweight, and dependency-free.',
+      'Explicit MODIFICATIONS.md and NOTICE documentation makes derivative open-source integrations trustworthy and easy for others to fork and audit.',
+    ],
+    futureImprovements: [
+      'Publish signed/checksummed experimental Windows x64 Pre-Release binaries with verified hardware latency benchmarks.',
+      'Add one-click in-app Hugging Face model download and SHA-256 verification inside the Windows onboarding flow.',
+    ],
+    repoUrl: 'https://github.com/sanketbharti555-dotcom/freefall-tinyasr-windows',
+    relatedSkillIds: [
+      'ai-llm-integration',
+      'workflow-automation',
+      'github-deployment',
+      'software-testing',
+      'technical-product-management',
+    ],
+  },
+  {
     id: 'slide-maker-backend',
     title: 'AI Slide & Document Generator Backend API',
     category: 'Software & Architecture',
