@@ -163,12 +163,12 @@ export const projectsList: ProjectItem[] = [
   },
   {
     id: 'hikvision-cloud-attendance-bridge',
-    title: 'Zero-Cost Hikvision Cloud Attendance Bridge (IoT → Cloud → Sheets)',
+    title: 'End-to-End Hikvision Cloud Attendance Platform (IoT Bridge + Cloudflare D1 Employee & Admin Apps)',
     category: 'Operations & Automation',
     status: 'Completed',
     featured: true,
     tagline:
-      'Push-based Node.js cloud middleware connecting on-premise Hikvision biometric devices to Google Sheets at $0/month—without a local PC, static IP, or router port forwarding.',
+      '3-part private-by-design attendance suite: Hikvision HTTPS cloud bridge → Google Sheets → Cloudflare Pages/Workers/D1 Employee Portal & Admin App with two-way sync at $0/month.',
     overview:
       'Designed and deployed an automated IoT-to-cloud attendance pipeline that captures real-time biometric punch events from a LAN-connected Hikvision access control machine and logs them directly into Google Sheets. Engineered to run 24x7 within free cloud tiers while preparing structured logs for downstream PostgreSQL web-app synchronization.',
     problemStatement:
@@ -193,7 +193,7 @@ export const projectsList: ProjectItem[] = [
     decisionMakingProcess:
       'Selected a push-based middleware architecture: Hikvision HTTP Listening (HTTPS:443) → Node.js/Express/Multer cloud bridge on Render Free Tier → Google Apps Script Web App → Google Sheets, paired with a 10-minute Apps Script time-driven keep-alive trigger to avoid 15-minute free-tier spin-downs.',
     implementation:
-      'Built a format-agnostic Express + Multer + Axios webhook server (`server.js`) with strict ISO timestamp cutoff filtering (`MIN_PUNCH_DATE`, zero fallback to server clock), optional Door Unlock (`subEventType: 104`) deduplication, guaranteed HTTP `200 OK` responses to prevent hardware retry loops, dynamic Google Sheets header creation in Apps Script, and remote `curl` + dummy-punch verification.',
+      'Architected as 3 interlinked repositories: (1) hikvision-cloud-attendance-bridge (Express + Multer + Axios HTTPS push bridge with strict MIN_PUNCH_DATE filtering and 10-min Apps Script keep-alive into Google Sheet ATTENDANCE_LOGS), (2) hikvision-attendance-local (Cloudflare Pages + Workers + private D1 employee dashboard with hourly Cron sync, pre-computed daily summaries, and active-employee access control), and (3) hikvision-attendance-admin (Cloudflare Workers + shared private D1 admin app with per-employee rules, holidays, performance rankings, and two-way correction write-back to Google Sheets).',
     toolsAndTech: [
       'Node.js',
       'Express',
@@ -203,6 +203,8 @@ export const projectsList: ProjectItem[] = [
       'Render Free Tier',
       'Google Apps Script',
       'Google Sheets',
+      'Cloudflare Workers & Pages',
+      'Cloudflare D1 (SQLite)',
       'PostgreSQL (Sync Architecture)',
     ],
     challenges: [
@@ -218,6 +220,7 @@ export const projectsList: ProjectItem[] = [
     results: [
       'Verified live end-to-end attendance logging from physical Hikvision hardware through Render to Google Sheets at $0/month recurring cost.',
       'Eliminated manual attendance exports and local PC dependency with remote `curl` and dummy-punch testability.',
+      'Interlinked full 3-repository suite on GitHub: hikvision-cloud-attendance-bridge, hikvision-attendance-local (Employee Portal), and hikvision-attendance-admin (Admin Web App).',
     ],
     lessonsLearned: [
       'Always returning HTTP 200 OK from IoT webhook receivers prevents embedded hardware from entering infinite retry loops.',
